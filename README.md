@@ -14,13 +14,28 @@ Extensão do Chrome que mostra quem você segue no Instagram e não te segue de 
 1. Entre no Instagram em `https://www.instagram.com` com sua conta.
 2. Clique no ícone da extensão: um painel abre no canto da página.
 3. Clique em **Analisar** e espere carregar as listas.
-4. Em cada conta, **Deixar de seguir** faz o unfollow na hora.
+4. Em cada conta, **Deixar de seguir** coloca o unfollow na fila.
 
 Clicar no ícone de novo esconde ou mostra o painel.
+
+## Como protege sua conta
+
+- Antes de cada unfollow, a extensão procura a conta na sua lista de seguidores. Se ela te segue, nada é feito e o botão mostra "Te segue, mantido".
+- Se a busca não der resposta certa, o unfollow não acontece e o botão mostra "Não confirmado, mantido".
+- Os unfollows saem um por vez, com 12 segundos entre eles.
+- Se o Instagram limitar as requisições (erro 429) ou a sessão expirar, a fila pausa por 10 minutos e os pedidos pendentes são cancelados.
+- Se o Instagram bloquear a ação na sua conta (`feedback_required`, `spam`, `checkpoint`), a fila pausa por 2 horas.
+- A leitura das listas repete automaticamente com espera crescente quando o Instagram pede para ir mais devagar.
+- Respostas fora do formato esperado interrompem a análise em vez de gerar uma lista errada.
 
 ## Cuidados
 
 - A extensão usa a API interna do site do Instagram com a sua sessão logada. Nada sai do seu navegador.
-- O Instagram limita ações em massa. Deixe de seguir aos poucos (algumas dezenas por hora) para evitar bloqueio temporário.
-- Se aparecer erro 429, espere alguns minutos antes de tentar de novo.
+- O Instagram limita ações em massa. Mesmo com a fila, prefira poucas dezenas de unfollows por hora.
 - A API interna pode mudar sem aviso e quebrar a extensão.
+
+## Testes
+
+```bash
+npm test
+```
