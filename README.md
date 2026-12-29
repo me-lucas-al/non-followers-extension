@@ -4,6 +4,8 @@ Extensão do Chrome que mostra quem você segue no Instagram e não te segue de 
 
 ## Instalar
 
+Guia completo, com atualização, desinstalação e problemas comuns: [INSTALACAO.md](INSTALACAO.md).
+
 1. Abra `chrome://extensions`.
 2. Ative o **Modo do desenvolvedor** (canto superior direito).
 3. Clique em **Carregar sem compactação** e escolha esta pasta.
