@@ -2,6 +2,8 @@
 
 Extensão do Chrome que mostra quem você segue no Instagram e não te segue de volta, com um botão para deixar de seguir cada conta.
 
+> **Aviso:** projeto pessoal, sem relação com o Instagram ou a Meta. Ele usa a API interna do site, e ações automatizadas vão contra os Termos de Uso do Instagram. Isso pode levar a bloqueio temporário ou permanente da conta. Use por sua conta e risco.
+
 ## Instalar
 
 Guia completo, com atualização, desinstalação e problemas comuns: [INSTALACAO.md](INSTALACAO.md).

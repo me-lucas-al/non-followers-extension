@@ -23,7 +23,7 @@ git clone https://github.com/me-lucas-al/non-followers-extension.git
 2. Clique em **Code** e depois em **Download ZIP**.
 3. Extraia o ZIP numa pasta que você não vá apagar (por exemplo, `Documentos\non-followers-extension`).
 
-O repositório é privado: para baixar, você precisa estar logado no GitHub com uma conta que tenha acesso a ele.
+O repositório é público: não precisa de conta no GitHub para baixar.
 
 ## 2. Carregar a extensão no Chrome
 
@@ -83,6 +83,7 @@ Clicar no ícone de novo esconde ou mostra o painel. Se você clicar no ícone f
 
 ## Cuidados
 
+- Ações automatizadas vão contra os Termos de Uso do Instagram e podem levar a bloqueio da conta. Use por sua conta e risco.
 - A extensão usa a sua sessão logada no Instagram e não envia nada para outro lugar.
 - O Instagram limita ações em massa. Mesmo com a fila, prefira poucas dezenas de unfollows por hora.
 - Não apague nem mova a pasta da extensão depois de instalar: o Chrome carrega os arquivos direto dela.
