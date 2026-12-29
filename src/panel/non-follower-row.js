@@ -1,24 +1,20 @@
 import { buildElement } from '../shared/build-element.js'
+import { showUnfollowDone, showUnfollowFailed, showUnfollowPending } from './unfollow-button-states.js'
 
-const showUnfollowPending = (unfollowButton) => {
-  unfollowButton.disabled = true
-  unfollowButton.textContent = 'Saindo…'
-}
-
-const showUnfollowDone = (unfollowButton) => {
-  unfollowButton.textContent = 'Deixou de seguir'
-  unfollowButton.classList.add('done')
-}
-
-const showUnfollowFailed = (unfollowButton) => {
-  unfollowButton.disabled = false
-  unfollowButton.textContent = 'Erro, tentar de novo'
+const buildAvatar = (profilePictureUrl) => {
+  const avatarAttributes = profilePictureUrl ? { src: profilePictureUrl, alt: '', loading: 'lazy' } : { alt: '' }
+  return buildElement('img', { className: 'avatar', attributes: avatarAttributes })
 }
 
 const buildProfileLink = (nonFollower) => {
   const verifiedMark = nonFollower.isVerified ? ' ✔' : ''
-  return buildElement('a', { className: 'profile-link', attributes: { href: `/${nonFollower.username}/`, target: '_blank' } }, [
-    buildElement('img', { className: 'avatar', attributes: { src: nonFollower.profilePictureUrl, alt: '' } }),
+  const profileUrl = `/${encodeURIComponent(nonFollower.username)}/`
+
+  return buildElement('a', {
+    className: 'profile-link',
+    attributes: { href: profileUrl, target: '_blank', rel: 'noopener noreferrer' },
+  }, [
+    buildAvatar(nonFollower.profilePictureUrl),
     buildElement('span', { className: 'names' }, [
       buildElement('strong', { text: `@${nonFollower.username}${verifiedMark}` }),
       buildElement('small', { text: nonFollower.fullName }),
@@ -36,10 +32,10 @@ export const buildNonFollowerRow = (nonFollower, onUnfollowRequested) => {
   const unfollowFromRow = async () => {
     showUnfollowPending(unfollowButton)
     try {
-      await onUnfollowRequested(nonFollower.id)
+      await onUnfollowRequested(nonFollower)
       showUnfollowDone(unfollowButton)
-    } catch {
-      showUnfollowFailed(unfollowButton)
+    } catch (unfollowError) {
+      showUnfollowFailed(unfollowButton, unfollowError)
     }
   }
   unfollowButton.addEventListener('click', unfollowFromRow)

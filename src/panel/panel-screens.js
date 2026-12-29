@@ -6,6 +6,12 @@ const PROGRESS_LABEL_BY_STAGE = {
   followers: 'Carregando seus seguidores',
 }
 
+const describeNonFollowerCount = (nonFollowerCount) => {
+  if (nonFollowerCount === 0) return 'Todo mundo que você segue te segue de volta.'
+  if (nonFollowerCount === 1) return '1 conta não te segue de volta.'
+  return `${nonFollowerCount} contas não te seguem de volta.`
+}
+
 const buildActionButton = (label, onClick) => {
   const actionButton = buildElement('button', { className: 'primary-button', text: label, attributes: { type: 'button' } })
   actionButton.addEventListener('click', onClick)
@@ -34,14 +40,10 @@ export const renderErrorScreen = (panelBody, errorMessage, onRetry) => {
 }
 
 export const renderNonFollowersList = (panelBody, nonFollowers, { onUnfollowRequested, onReanalyze }) => {
-  const summary = buildElement('p', {
-    className: 'hint',
-    text: `${nonFollowers.length} conta(s) não te seguem de volta.`,
-  })
   const rows = nonFollowers.map((nonFollower) => buildNonFollowerRow(nonFollower, onUnfollowRequested))
 
   panelBody.replaceChildren(
-    summary,
+    buildElement('p', { className: 'hint', text: describeNonFollowerCount(nonFollowers.length) }),
     buildElement('ul', { className: 'user-list' }, rows),
     buildActionButton('Analisar de novo', onReanalyze),
   )
