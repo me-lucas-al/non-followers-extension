@@ -38,6 +38,19 @@ Clicar no ícone de novo esconde ou mostra o painel.
 
 ## Testes
 
+Testes de unidade, sem navegador:
+
 ```bash
 npm test
 ```
+
+Teste ponta a ponta: carrega a extensão de verdade num Chromium de teste e responde às chamadas com um Instagram falso (`tests/e2e/fakes/fake-instagram.js`). Qualquer outro endereço é bloqueado, então nada chega ao Instagram real.
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+O clique no ícone é disparado no listener real do service worker (`chrome.action.onClicked`). A cópia da extensão usada no teste recebe duas mudanças, só nela:
+- permissão de acesso a `www.instagram.com`, que substitui o `activeTab` de um clique físico;
+- painel com Shadow DOM aberto, para os seletores do Playwright o encontrarem.
