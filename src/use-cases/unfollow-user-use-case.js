@@ -1,10 +1,22 @@
+import { FollowsBackError } from '../domain/errors.js'
+
 export class UnfollowUserUseCase {
-  constructor(friendshipsRepository) {
+  constructor(friendshipsRepository, instagramSession, enqueueUnfollow) {
     this.friendshipsRepository = friendshipsRepository
+    this.instagramSession = instagramSession
+    this.enqueueUnfollow = enqueueUnfollow
   }
 
-  async unfollowUser(targetUserId) {
-    const unfollowResponse = await this.friendshipsRepository.unfollow(targetUserId)
-    if (unfollowResponse.status !== 'ok') throw new Error('Não foi possível deixar de seguir.')
+  unfollowUser(targetUser) {
+    return this.enqueueUnfollow(() => this.unfollowUnlessFollowsBack(targetUser))
+  }
+
+  async unfollowUnlessFollowsBack(targetUser) {
+    const loggedUserId = this.instagramSession.requireLoggedUserId()
+
+    const followsBack = await this.friendshipsRepository.checkFollowsBack(loggedUserId, targetUser)
+    if (followsBack) throw new FollowsBackError()
+
+    await this.friendshipsRepository.unfollow(targetUser.id)
   }
 }

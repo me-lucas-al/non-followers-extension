@@ -1,5 +1,3 @@
-import { NotLoggedInError } from '../instagram/instagram-errors.js'
-
 export class ListNonFollowersUseCase {
   constructor(friendshipsRepository, instagramSession) {
     this.friendshipsRepository = friendshipsRepository
@@ -7,8 +5,7 @@ export class ListNonFollowersUseCase {
   }
 
   async listNonFollowers(reportProgress) {
-    const loggedUserId = this.instagramSession.getLoggedUserId()
-    if (!loggedUserId) throw new NotLoggedInError()
+    const loggedUserId = this.instagramSession.requireLoggedUserId()
 
     const followedUsers = await this.friendshipsRepository.listFollowing(loggedUserId, (loadedCount) =>
       reportProgress({ stage: 'following', loadedCount }),

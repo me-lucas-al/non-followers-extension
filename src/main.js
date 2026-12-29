@@ -1,31 +1,26 @@
-import { createInstagramSession } from './instagram/instagram-session.js'
-import { createInstagramHttpClient } from './instagram/instagram-http-client.js'
-import { createInstagramFriendshipsRepository } from './instagram/instagram-friendships-repository.js'
-import { ListNonFollowersUseCase } from './use-cases/list-non-followers-use-case.js'
-import { UnfollowUserUseCase } from './use-cases/unfollow-user-use-case.js'
+import { buildUseCases } from './composition/build-use-cases.js'
 import { createPanelHost } from './panel/panel-host.js'
+import * as panelScreens from './panel/panel-screens.js'
 import { NonFollowersPanelController } from './panel/non-followers-panel-controller.js'
 
+let useCases = null
 let panelHost = null
 
 const mountNonFollowersPanel = () => {
-  const instagramSession = createInstagramSession()
-  const httpClient = createInstagramHttpClient(instagramSession)
-  const friendshipsRepository = createInstagramFriendshipsRepository(httpClient)
-  const mountedPanelHost = createPanelHost()
+  useCases ??= buildUseCases()
+  const mountedPanelHost = createPanelHost((extensionPath) => chrome.runtime.getURL(extensionPath))
 
-  const panelController = new NonFollowersPanelController({
+  new NonFollowersPanelController({
     panelBody: mountedPanelHost.panelBody,
-    listNonFollowersUseCase: new ListNonFollowersUseCase(friendshipsRepository, instagramSession),
-    unfollowUserUseCase: new UnfollowUserUseCase(friendshipsRepository),
-  })
-  panelController.showStartScreen()
+    panelScreens,
+    ...useCases,
+  }).showStartScreen()
 
   return mountedPanelHost
 }
 
 export const toggleNonFollowersPanel = () => {
-  if (!panelHost) {
+  if (!panelHost?.isMounted()) {
     panelHost = mountNonFollowersPanel()
     return
   }
