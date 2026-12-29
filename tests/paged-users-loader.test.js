@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPagedUsersLoader, createUserPagesReader } from '../src/instagram/friendships/paged-users-loader.js'
 import { UnexpectedInstagramResponseError } from '../src/domain/errors.js'
-import { buildApiUser, createFakePagedHttpClient, skipWaiting } from './fakes/fake-instagram.js'
+import { buildApiUser, createFakePagedHttpClient, skipWaiting } from './fakes/fake-paged-http-client.js'
 
 const loadUsers = (fakeHttpClient) =>
   createPagedUsersLoader(createUserPagesReader(fakeHttpClient, skipWaiting))('/list/', () => {})
