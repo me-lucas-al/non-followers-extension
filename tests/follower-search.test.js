@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createFollowerSearch } from '../src/instagram/friendships/follower-search.js'
 import { createUserPagesReader } from '../src/instagram/friendships/paged-users-loader.js'
 import { FollowCheckInconclusiveError } from '../src/domain/errors.js'
-import { buildApiUser, createFakePagedHttpClient, skipWaiting } from './fakes/fake-instagram.js'
+import { buildApiUser, createFakePagedHttpClient, skipWaiting } from './fakes/fake-paged-http-client.js'
 
 const targetUser = { id: '7', username: 'ana' }
 const searchFollowers = (pagesByCursor) =>
