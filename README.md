@@ -56,3 +56,10 @@ npm run test:e2e
 O clique no ícone é disparado no listener real do service worker (`chrome.action.onClicked`). A cópia da extensão usada no teste recebe duas mudanças, só nela:
 - permissão de acesso a `www.instagram.com`, que substitui o `activeTab` de um clique físico;
 - painel com Shadow DOM aberto, para os seletores do Playwright o encontrarem.
+
+## Publicação na Chrome Web Store
+
+- `npm run package`: gera o ZIP para enviar à loja, em `dist/`.
+- `npm run store:screenshots`: gera as capturas de tela 1280×800 em `store/screenshots/`.
+- Textos da ficha, justificativas de permissões e respostas de privacidade: [store/ficha-da-loja.md](store/ficha-da-loja.md).
+- Política de privacidade: [PRIVACIDADE.md](PRIVACIDADE.md).
