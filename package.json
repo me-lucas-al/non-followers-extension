@@ -4,9 +4,14 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "package": "node scripts/packaging/package-extension.js",
+    "store:screenshots": "node scripts/store/capture-store-screenshots.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=22.2"
   }
 }
