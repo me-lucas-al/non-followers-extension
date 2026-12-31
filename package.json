@@ -6,7 +6,8 @@
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
     "package": "node scripts/packaging/package-extension.js",
-    "store:screenshots": "node scripts/store/capture-store-screenshots.js"
+    "store:screenshots": "node scripts/store/capture-store-screenshots.js",
+    "store:promo": "node scripts/store/capture-promo-tile.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
