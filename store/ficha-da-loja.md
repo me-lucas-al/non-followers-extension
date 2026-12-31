@@ -61,7 +61,7 @@ Injeta o painel da extensão na aba do Instagram em que o usuário clicou no íc
 
 **Uso de dados (marcar):**
 - Informações de identificação pessoal: nome de usuário, nome e foto de perfil das contas nas listas, mostrados só no painel.
-- Informações de autenticação: os cookies `ds_user_id` e `csrftoken` e o token `www-claim-v2` do `sessionStorage`, lidos para identificar a conta e enviados só ao Instagram para autorizar as ações.
+- Informações de autenticação: os cookies `ds_user_id` e `csrftoken`, o token `www-claim-v2` do `sessionStorage` e os tokens de página `fb_dtsg` e `rollout_hash` do HTML do Instagram, lidos para identificar a conta e enviados só ao Instagram para autorizar as ações.
 - Conteúdo do site: as listas de seguidores e de quem o usuário segue.
 
 **Declarações (marcar as três):**

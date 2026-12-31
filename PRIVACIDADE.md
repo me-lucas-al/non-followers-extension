@@ -12,7 +12,7 @@ A extensão não coleta, não guarda e não envia seus dados para o desenvolvedo
 
 Só quando você clica no ícone numa aba de `www.instagram.com`:
 
-- **Dados de sessão do Instagram**: os cookies `ds_user_id` e `csrftoken` e o token `www-claim-v2`, guardado pelo próprio Instagram no `sessionStorage` da aba. Servem para saber qual conta está logada e para autorizar as ações que você pede. São lidos na própria página e enviados só ao Instagram, junto com as requisições.
+- **Dados de sessão do Instagram**: os cookies `ds_user_id` e `csrftoken`, o token `www-claim-v2` do `sessionStorage` da aba e os tokens de página `fb_dtsg` e `rollout_hash` presentes no HTML do Instagram. Servem para saber qual conta está logada e para autorizar as ações que você pede. São lidos na própria página e enviados só ao Instagram, junto com as requisições.
 - **Listas de quem você segue e de quem te segue**: nome de usuário, nome e foto de perfil de cada conta. Esses dados pessoais de outras contas vêm do próprio Instagram e servem só para montar a lista de quem não te segue de volta.
 
 ## O que a extensão faz com esses dados
