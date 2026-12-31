@@ -1,10 +1,8 @@
 import { createFakeAccountDirectory, LOGGED_USER_ID } from './fake-account-directory.js'
+import { FAKE_HOME_PAGE, hasValidSessionHeaders, hasValidUnfollowTokens } from './fake-page-auth.js'
 
-const FAKE_HOME_PAGE = '<!DOCTYPE html><html><head><title>Instagram falso</title></head><body><h1>Instagram falso</h1></body></html>'
 const FRIENDSHIP_LIST_PATH = /^\/api\/v1\/friendships\/(\d+)\/(following|followers)\/$/
 const UNFOLLOW_PATH = /^\/api\/v1\/friendships\/destroy\/(\d+)\/$/
-
-const SESSION_COOKIE = new RegExp(`(?:^|;\\s*)ds_user_id=${LOGGED_USER_ID}(?:;|$)`)
 
 const replyWith = (route, httpStatus, responseBody, responseHeaders = {}) =>
   route.fulfill({ status: httpStatus, json: responseBody, headers: responseHeaders })
@@ -23,7 +21,7 @@ export const createFakeInstagram = () => {
   const rejectRequestWithoutSession = async (route) => {
     const requestHeaders = await route.request().allHeaders()
     if (!requestHeaders['x-ig-app-id']) return replyWith(route, 400, { message: 'missing app id' })
-    if (!SESSION_COOKIE.test(requestHeaders.cookie ?? '')) return replyWith(route, 401, {})
+    if (!hasValidSessionHeaders(requestHeaders)) return replyWith(route, 401, {})
     return null
   }
 
@@ -41,10 +39,17 @@ export const createFakeInstagram = () => {
   const answerUnfollow = async (route, targetUserId) => {
     const unfollowRequest = route.request()
     if (unfollowRequest.method() !== 'POST') return replyWith(route, 405, {})
+    const formFields = Object.fromEntries(new URLSearchParams(unfollowRequest.postData() ?? ''))
+    const ajaxRolloutHash = await unfollowRequest.headerValue('x-instagram-ajax')
+    const asbdId = await unfollowRequest.headerValue('x-asbd-id')
+    if (!hasValidUnfollowTokens(ajaxRolloutHash, asbdId, formFields)) {
+      return route.fulfill({ status: 200, contentType: 'text/html', body: FAKE_HOME_PAGE })
+    }
     unfollowRequests.push({
       targetUserId,
       csrfToken: await unfollowRequest.headerValue('x-csrftoken'),
-      formFields: Object.fromEntries(new URLSearchParams(unfollowRequest.postData() ?? '')),
+      ajaxRolloutHash,
+      formFields,
     })
     if (accountState.unfollowFailure) return replyWith(route, accountState.unfollowFailure.httpStatus, accountState.unfollowFailure.responseBody)
 

@@ -1,5 +1,10 @@
 import { test, expect } from './fixtures/extension-test.js'
-import { FAKE_CSRF_TOKEN } from './fakes/fake-account-directory.js'
+import {
+  FAKE_CSRF_TOKEN,
+  FAKE_FB_DTSG,
+  FAKE_JAZOEST,
+  FAKE_ROLLOUT_HASH,
+} from './fakes/fake-account-directory.js'
 import {
   analyseNonFollowers,
   clickPanelButton,
@@ -16,7 +21,17 @@ test('unfollows a non-follower with a csrf protected POST', async ({ openNonFoll
   await expect(findUnfollowButtonOf(instagramPage, 'alice')).toHaveText('Deixou de seguir')
 
   expect(fakeInstagram.unfollowRequests).toEqual([
-    { targetUserId: aliceId, csrfToken: FAKE_CSRF_TOKEN, formFields: { user_id: aliceId, container_module: 'profile' } },
+    {
+      targetUserId: aliceId,
+      csrfToken: FAKE_CSRF_TOKEN,
+      ajaxRolloutHash: FAKE_ROLLOUT_HASH,
+      formFields: {
+        user_id: aliceId,
+        container_module: 'profile',
+        fb_dtsg: FAKE_FB_DTSG,
+        jazoest: FAKE_JAZOEST,
+      },
+    },
   ])
   await clickPanelButton(instagramPage, 'Analisar de novo')
   await expect(findPanel(instagramPage).getByText('1 conta não te segue de volta.')).toBeVisible()

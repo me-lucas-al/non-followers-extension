@@ -2,6 +2,7 @@ import { NetworkUnavailableError, UnexpectedInstagramResponseError } from '../..
 import { buildErrorForFailedResponse } from './instagram-error-for-response.js'
 
 const INSTAGRAM_WEB_APP_ID = '936619743392459'
+const INSTAGRAM_ASBD_ID = '359341'
 
 const readJsonBody = async (response) => {
   if (!response.ok) throw await buildErrorForFailedResponse(response)
@@ -21,13 +22,27 @@ const sendOrFailOffline = async (sendRequest, requestUrl, requestInit) => {
 }
 
 export const createInstagramHttpClient = ({ instagramSession, siteOrigin, sendFetchRequest, sendFetchRequestWithBackoff }) => {
-  const buildInstagramHeaders = (extraHeaders) => ({
-    'X-IG-App-ID': INSTAGRAM_WEB_APP_ID,
-    'X-IG-WWW-Claim': instagramSession.getWwwClaim(),
-    'X-CSRFToken': instagramSession.getCsrfToken() ?? '',
-    'X-Requested-With': 'XMLHttpRequest',
-    ...extraHeaders,
-  })
+  const buildInstagramHeaders = (extraHeaders) => {
+    const ajaxRolloutHash = instagramSession.getAjaxRolloutHash?.()
+    return {
+      'X-IG-App-ID': INSTAGRAM_WEB_APP_ID,
+      'X-ASBD-ID': INSTAGRAM_ASBD_ID,
+      'X-IG-WWW-Claim': instagramSession.getWwwClaim(),
+      'X-CSRFToken': instagramSession.getCsrfToken() ?? '',
+      ...(ajaxRolloutHash ? { 'X-Instagram-AJAX': ajaxRolloutHash } : {}),
+      ...extraHeaders,
+    }
+  }
+
+  const appendSessionFormFields = (formFields) => {
+    const fbDtsg = instagramSession.getFbDtsg?.()
+    const jazoest = instagramSession.getJazoest?.()
+    return {
+      ...formFields,
+      ...(fbDtsg ? { fb_dtsg: fbDtsg } : {}),
+      ...(jazoest ? { jazoest } : {}),
+    }
+  }
 
   const requestJson = async (sendRequest, apiPath, { headers, ...requestInit } = {}) => {
     const response = await sendOrFailOffline(sendRequest, new URL(apiPath, siteOrigin).toString(), {
@@ -44,7 +59,7 @@ export const createInstagramHttpClient = ({ instagramSession, siteOrigin, sendFe
       requestJson(sendFetchRequest, apiPath, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formFields),
+        body: new URLSearchParams(appendSessionFormFields(formFields)),
       }),
   }
 }

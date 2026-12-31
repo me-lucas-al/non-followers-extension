@@ -9,7 +9,13 @@ import {
   UnexpectedInstagramResponseError,
 } from '../src/domain/errors.js'
 
-const fakeSession = { getCsrfToken: () => 'csrf', getWwwClaim: () => 'hmac.claim' }
+const fakeSession = {
+  getCsrfToken: () => 'csrf',
+  getWwwClaim: () => 'hmac.claim',
+  getFbDtsg: () => 'dtsg-token',
+  getAjaxRolloutHash: () => '1030512345',
+  getJazoest: () => '21048',
+}
 
 const createClientAnswering = (sendFetchRequest) =>
   createInstagramHttpClient({
@@ -37,7 +43,7 @@ for (const [description, sendFetchRequest, expectedError] of expectations) {
   })
 }
 
-test('sends csrf token, www claim and same-origin credentials', async () => {
+test('sends csrf token, www claim, ajax headers, dtsg form fields and same-origin credentials', async () => {
   let sentRequest = null
   const recordRequest = async (requestUrl, requestInit) => {
     sentRequest = { requestUrl, requestInit }
@@ -49,5 +55,12 @@ test('sends csrf token, www claim and same-origin credentials', async () => {
   assert.equal(sentRequest.requestUrl, 'https://www.instagram.com/api/v1/friendships/destroy/7/')
   assert.equal(sentRequest.requestInit.headers['X-CSRFToken'], 'csrf')
   assert.equal(sentRequest.requestInit.headers['X-IG-WWW-Claim'], 'hmac.claim')
+  assert.equal(sentRequest.requestInit.headers['X-ASBD-ID'], '359341')
+  assert.equal(sentRequest.requestInit.headers['X-Instagram-AJAX'], '1030512345')
   assert.equal(sentRequest.requestInit.credentials, 'same-origin')
+  assert.deepEqual(Object.fromEntries(sentRequest.requestInit.body.entries()), {
+    user_id: '7',
+    fb_dtsg: 'dtsg-token',
+    jazoest: '21048',
+  })
 })

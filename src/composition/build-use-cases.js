@@ -38,10 +38,14 @@ const buildFriendshipsRepository = (instagramSession) => {
   })
 }
 
+const readInlineScriptTexts = () =>
+  Array.from(document.scripts, (scriptElement) => scriptElement.textContent ?? '')
+
 export const buildUseCases = () => {
   const instagramSession = createInstagramSession(
     () => document.cookie,
     () => window.sessionStorage.getItem('www-claim-v2'),
+    readInlineScriptTexts,
   )
   const friendshipsRepository = buildFriendshipsRepository(instagramSession)
   const enqueueUnfollow = createSerialTaskQueue({
